@@ -24,5 +24,11 @@ function leer_env(string $fichero): array
 //         En este fichero no puede quedar escrita ninguna contraseña.
 function conectar(): PDO
 {
+    $env = leer_env();
+    $dsn = 'mysql:host=db;dbname=radio;charset=utf8mb4';
+    return new PDO($dsn, $env['DB_USER'], $env['DB_PASS'], [
+        PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+        PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+    ]);   
     throw new RuntimeException('Sin hacer: conectar() (C2)');
 }
