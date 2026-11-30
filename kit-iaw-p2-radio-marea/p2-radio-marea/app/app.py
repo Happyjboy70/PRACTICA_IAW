@@ -46,11 +46,13 @@ def leer_podcasts(buscar=""):
         with conn.cursor() as cur:
             if buscar:
                 cur.execute(
-                    "SELECT * FROM podcasts WHERE titulo LIKE %s ORDER BY fecha DESC",
+                    "SELECT id, titulo, fecha, duracion FROM podcasts WHERE titulo LIKE %s ORDER BY fecha DESC",
                     ("%" + buscar + "%",),
                 )
             else:
-                cur.execute("SELECT * FROM podcasts ORDER BY fecha DESC")
+                cur.execute(
+                    "SELECT id, titulo, fecha, duracion FROM podcasts ORDER BY fecha DESC"
+                )
             return cur.fetchall()
 
 @app.route("/api/salud")
