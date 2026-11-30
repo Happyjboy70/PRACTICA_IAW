@@ -30,5 +30,4 @@ function conectar(): PDO
         PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
         PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
     ]);   
-    throw new RuntimeException('Sin hacer: conectar() (C2)');
 }

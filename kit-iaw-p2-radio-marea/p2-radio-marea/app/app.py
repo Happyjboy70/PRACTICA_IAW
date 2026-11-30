@@ -39,8 +39,6 @@ def conectar():
         charset="utf8mb4",
         cursorclass=pymysql.cursors.DictCursor,
     )
-    raise RuntimeError("Sin hacer: conectar() (C2)")
-
 # ✍️ C3 · Los podcasts de la tabla podcasts, del más nuevo al más viejo, con id, titulo, programa y minutos.
 #         Si buscar no está vacío, solo los que lo llevan en el título (LIKE). Lo escribe el oyente: consulta preparada.
 def leer_podcasts(buscar=""):
