@@ -13,3 +13,18 @@ set -e
 #   4. Que no se acumulen: borra las copias radio-*.sql de más de 7 días.
 #   5. Que diga qué fichero ha creado.
 
+# 1. Asegurar que existe la carpeta de destino
+mkdir -p copias
+
+# 2. Nombre de fichero con fecha y hora para no sobrescribir copias
+FECHA=$(date +%Y%m%d_%H%M%S)
+FICHERO="copias/radio_${FECHA}.sql"
+
+# 3. Volcado de la base de datos radio con el usuario de copias
+mysqldump -h db -u "$COPIAS_USER" -p"$COPIAS_PASS" radio > "$FICHERO"
+
+# 4. Borrar copias de más de 7 días
+find copias/ -name "*.sql" -type f -mtime +7 -delete
+
+# 5. Informar del fichero generado
+echo "Copia creada: $FICHERO"
